@@ -1,6 +1,6 @@
 [project]
 name = "whatsapp-mcp-server"
-version = "0.2.1"
+version = "0.2.2"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -12,4 +12,13 @@ dependencies = [
     "requests>=2.32.3",
     # Logging with Loki support (public GitHub library)
     "byteforge-loki-logging @ git+https://github.com/jmazzahacks/byteforge-loki-logging.git",
+]
+
+[tool.uv]
+# Security floors for transitive HTTP dependencies (HiveMake dc478830).
+constraint-dependencies = [
+    "anyio>=4.14.2",
+    "h11>=0.16.0",
+    "starlette>=1.3.1",
+    "urllib3>=2.8.0",
 ]
